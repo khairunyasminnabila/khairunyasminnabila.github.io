@@ -8,38 +8,30 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
     --pizza: #BC8C3D;
-    --pizza-dark: #855A22;
+    --pizza-dark: #8F6A2B;
     --millstream: #B9D3DC;
     --tawny: #D9B48F;
     --asagi: #47565A;
+    --asagi-dark: #2F3B3E;
     --deluxe: #8DC8E8;
-
-    --bg-deep: #14292B;
-    --bg-main: #1B3438;
-    --surface: #233D42;
-    --card: #2A464C;
-
-    --primary: #47565A;
-    --accent: #BC8C3D;
-    --accent-light: #D9B48F;
-    --accent-bright: #8DC8E8;
-    --text: #F4F7F8;
-    --muted: #C5D6DA;
+    --cream: #FBF6EE;
+    --text: #2A3538;
+    --muted: #5A676A;
+    --card: #FFFFFF;
   }
   body {
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-main) 100%);
+    background: var(--cream);
     color: var(--text);
     line-height: 1.6;
   }
   nav {
     position: sticky; top: 0; z-index: 100;
-    background: rgba(20, 41, 43, 0.95);
-    backdrop-filter: blur(10px);
+    background: var(--asagi);
     padding: 12px 24px;
     display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
-    border-bottom: 1px solid rgba(188, 140, 61, 0.3);
+    box-shadow: 0 3px 14px rgba(47, 59, 62, 0.35);
+    border-bottom: 3px solid var(--pizza);
   }
   nav a {
     color: #fff; text-decoration: none; font-weight: 600;
@@ -47,94 +39,122 @@
     transition: background 0.2s, color 0.2s;
     font-size: 14px;
   }
-  nav a:hover { background: var(--accent); color: #fff; }
+  nav a:hover { background: var(--pizza); color: #fff; }
+
   header {
-    background: linear-gradient(135deg, #1B3438 0%, #2A464C 40%, #47565A 70%, #855A22 100%);
+    background: linear-gradient(135deg, var(--asagi) 0%, #5E7277 45%, var(--millstream) 100%);
     color: #fff;
     padding: 64px 24px 56px;
     text-align: center;
-    border-bottom: 3px solid var(--accent);
+    border-bottom: 5px solid var(--pizza);
   }
-  header h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 800; margin-bottom: 8px; color: #fff; }
-  header .subtitle { font-size: 18px; opacity: 0.95; margin-bottom: 16px; color: var(--millstream); }
+  header h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 800; margin-bottom: 8px; }
+  header .subtitle { font-size: 18px; opacity: 0.95; margin-bottom: 16px; color: #EAF4F7; }
   header .meta { display: inline-flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
   header .meta span {
-    background: rgba(255,255,255,0.12); padding: 6px 16px;
+    background: rgba(255,255,255,0.18); padding: 6px 16px;
     border-radius: 20px; font-size: 14px; font-weight: 600;
-    border: 1px solid rgba(185, 211, 220, 0.35);
-    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.35);
   }
+
   .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
   section { padding: 56px 0; }
   section h2 {
-    font-size: 28px; font-weight: 800; color: #FFFFFF;
+    font-size: 28px; font-weight: 800; color: var(--asagi);
     margin-bottom: 8px;
     display: flex; align-items: center; gap: 12px;
   }
   section h2::before {
-    content: ""; width: 6px; height: 32px; background: var(--accent); border-radius: 3px;
+    content: ""; width: 6px; height: 32px; background: var(--pizza); border-radius: 3px;
   }
   section .lead { color: var(--muted); margin-bottom: 32px; font-size: 16px; }
+
+  /* Setiap section selang warna background */
+  #labs { background: var(--millstream); margin: 0 -24px; padding: 56px 24px; border-radius: 0; }
+  #labs h2, #labs .lead { color: var(--asagi-dark); }
+  #labs h2::before { background: var(--pizza-dark); }
+
+  #projects { background: var(--tawny); margin: 0 -24px; padding: 56px 24px; }
+  #projects h2, #projects .lead { color: var(--asagi-dark); }
+  #projects h2::before { background: var(--asagi); }
+
+  #skills { background: var(--millstream); margin: 0 -24px; padding: 56px 24px; }
+  #skills h2 { color: var(--asagi-dark); }
+  #skills h2::before { background: var(--pizza-dark); }
+
+  #resources { background: var(--cream); }
+
   .card {
     background: var(--card); border-radius: 16px; padding: 24px;
-    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 6px 24px rgba(71, 86, 90, 0.15);
     margin-bottom: 24px;
-    border-left: 5px solid var(--accent);
-    border-top: 1px solid rgba(185, 211, 220, 0.12);
+    border-left: 5px solid var(--pizza);
   }
-  .card h3 { font-size: 20px; color: var(--millstream); margin-bottom: 8px; }
+  .card h3 { font-size: 20px; color: var(--asagi); margin-bottom: 8px; }
   .card p { color: var(--muted); margin-bottom: 16px; font-size: 15px; }
   .card .reflection {
-    background: var(--surface); border-radius: 10px; padding: 14px 16px;
-    font-size: 14px; color: var(--text); border-left: 3px solid var(--accent-light);
+    background: #F4F8FA; border-radius: 10px; padding: 14px 16px;
+    font-size: 14px; color: var(--text);
+    border-left: 4px solid var(--deluxe);
   }
+
+  /* Kad dalam Projects guna border kiri Asagi supaya beza */
+  #projects .card { border-left-color: var(--asagi); }
+  #projects .card .reflection { border-left-color: var(--pizza); background: var(--cream); }
+
   .video-wrap {
     position: relative; padding-bottom: 56.25%; height: 0;
     border-radius: 12px; overflow: hidden; margin-bottom: 16px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-    border: 1px solid rgba(185, 211, 220, 0.2);
+    box-shadow: 0 4px 16px rgba(71, 86, 90, 0.25);
+    border: 2px solid var(--millstream);
   }
   .video-wrap iframe {
     position: absolute; top: 0; left: 0; width: 100%; height: 100%;
     border: 0;
   }
   .placeholder {
-    background: var(--surface); border: 2px dashed var(--millstream);
+    background: #EAF2F5; border: 2px dashed var(--asagi);
     border-radius: 12px; padding: 40px 20px; text-align: center;
-    color: var(--millstream); font-weight: 600; margin-bottom: 16px;
+    color: var(--asagi); font-weight: 600; margin-bottom: 16px;
   }
   .btn {
-    display: inline-block; background: var(--accent); color: #fff;
+    display: inline-block; background: var(--asagi); color: #fff;
     padding: 10px 20px; border-radius: 10px; text-decoration: none;
-    font-weight: 700; font-size: 14px; transition: background 0.2s, transform 0.15s;
+    font-weight: 700; font-size: 14px;
+    transition: background 0.2s, transform 0.15s;
     margin-top: 8px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+    box-shadow: 0 3px 10px rgba(71,86,90,0.3);
   }
-  .btn:hover { background: var(--pizza-dark); transform: translateY(-1px); }
+  .btn:hover { background: var(--pizza); transform: translateY(-1px); }
+
   .skills-grid { display: flex; flex-wrap: wrap; gap: 10px; }
   .skill-tag {
-    background: var(--primary); color: #fff; padding: 6px 16px;
+    background: var(--asagi); color: #fff; padding: 6px 16px;
     border-radius: 20px; font-size: 13px; font-weight: 600;
-    border: 1px solid rgba(185, 211, 220, 0.3);
   }
-  .skill-tag.alt { background: var(--accent); color: #fff; border-color: rgba(255,255,255,0.2); }
+  .skill-tag.alt { background: var(--pizza); color: #fff; }
+  .skill-tag.alt2 { background: var(--deluxe); color: var(--asagi-dark); }
+
   ul.resources { list-style: none; }
   ul.resources li {
     background: var(--card); padding: 12px 18px; border-radius: 10px;
     margin-bottom: 8px; font-size: 14px; color: var(--text);
-    border-left: 3px solid var(--deluxe);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    border-left: 4px solid var(--deluxe);
+    box-shadow: 0 2px 10px rgba(71, 86, 90, 0.08);
   }
+
   footer {
-    background: var(--bg-deep); color: var(--muted);
-    text-align: center; padding: 32px 24px; margin-top: 40px;
+    background: var(--asagi-dark); color: var(--millstream);
+    text-align: center; padding: 32px 24px; margin-top: 0;
     font-size: 14px;
-    border-top: 2px solid var(--accent);
+    border-top: 4px solid var(--pizza);
   }
-  footer strong { font-size: 16px; color: var(--millstream); }
+  footer strong { font-size: 16px; color: #fff; }
+
   @media (max-width: 600px) {
     nav a { padding: 6px 12px; font-size: 12px; }
     .card { padding: 18px; }
+    #labs, #projects, #skills { margin: 0 -16px; padding: 40px 16px; }
   }
 </style>
 </head>
@@ -267,14 +287,14 @@
     <div class="skills-grid">
       <span class="skill-tag">Kotlin</span>
       <span class="skill-tag alt">Jetpack Compose</span>
-      <span class="skill-tag">Navigation Compose</span>
-      <span class="skill-tag alt">ViewModel & StateFlow</span>
-      <span class="skill-tag">Room Database</span>
-      <span class="skill-tag alt">Firebase Firestore</span>
+      <span class="skill-tag alt2">Navigation Compose</span>
+      <span class="skill-tag">ViewModel & StateFlow</span>
+      <span class="skill-tag alt">Room Database</span>
+      <span class="skill-tag alt2">Firebase Firestore</span>
       <span class="skill-tag">Retrofit & REST API</span>
       <span class="skill-tag alt">CameraX & ML Kit</span>
-      <span class="skill-tag">Material Design 3</span>
-      <span class="skill-tag alt">Git & GitHub</span>
+      <span class="skill-tag alt2">Material Design 3</span>
+      <span class="skill-tag">Git & GitHub</span>
     </div>
   </section>
 
