@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khairun Yasmin Nabila — e-Portfolio</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --primary: #1B5E20;
+    --primary-light: #2E7D32;
+    --accent: #FFC107;
+    --accent-dark: #FFA000;
+    --bg: #F1F8E9;
+    --card: #FFFFFF;
+    --text: #1B2E1B;
+    --muted: #5D6D5D;
+  }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(27, 94, 32, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 12px 24px;
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 8px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+  nav a {
+    color: #fff; text-decoration: none; font-weight: 600;
+    padding: 8px 16px; border-radius: 20px;
+    transition: background 0.2s;
+    font-size: 14px;
+  }
+  nav a:hover { background: var(--accent); color: var(--primary); }
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 60%, var(--accent-dark) 100%);
+    color: #fff;
+    padding: 64px 24px 56px;
+    text-align: center;
+  }
+  header h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 800; margin-bottom: 8px; }
+  header .subtitle { font-size: 18px; opacity: 0.95; margin-bottom: 16px; }
+  header .meta { display: inline-flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+  header .meta span {
+    background: rgba(255,255,255,0.2); padding: 6px 16px;
+    border-radius: 20px; font-size: 14px; font-weight: 600;
+  }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 56px 0; }
+  section h2 {
+    font-size: 28px; font-weight: 800; color: var(--primary);
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  section h2::before {
+    content: ""; width: 6px; height: 32px; background: var(--accent); border-radius: 3px;
+  }
+  section .lead { color: var(--muted); margin-bottom: 32px; font-size: 16px; }
+  .card {
+    background: var(--card); border-radius: 16px; padding: 24px;
+    box-shadow: 0 4px 20px rgba(27, 94, 32, 0.08);
+    margin-bottom: 24px;
+    border-left: 5px solid var(--accent);
+  }
+  .card h3 { font-size: 20px; color: var(--primary); margin-bottom: 8px; }
+  .card p { color: var(--muted); margin-bottom: 16px; font-size: 15px; }
+  .card .reflection {
+    background: #F9FBF7; border-radius: 10px; padding: 14px 16px;
+    font-size: 14px; color: var(--text); border-left: 3px solid var(--primary-light);
+  }
+  .video-wrap {
+    position: relative; padding-bottom: 56.25%; height: 0;
+    border-radius: 12px; overflow: hidden; margin-bottom: 16px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  }
+  .video-wrap iframe {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    border: 0;
+  }
+  .placeholder {
+    background: #E8F5E9; border: 2px dashed #A5D6A7;
+    border-radius: 12px; padding: 40px 20px; text-align: center;
+    color: var(--muted); font-weight: 600; margin-bottom: 16px;
+  }
+  .btn {
+    display: inline-block; background: var(--primary); color: #fff;
+    padding: 10px 20px; border-radius: 10px; text-decoration: none;
+    font-weight: 600; font-size: 14px; transition: background 0.2s;
+    margin-top: 8px;
+  }
+  .btn:hover { background: var(--accent); color: var(--primary); }
+  .btn.accent { background: var(--accent); color: var(--primary); }
+  .btn.accent:hover { background: var(--accent-dark); }
+  .skills-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  .skill-tag {
+    background: var(--primary); color: #fff; padding: 6px 16px;
+    border-radius: 20px; font-size: 13px; font-weight: 600;
+  }
+  .skill-tag.alt { background: var(--accent); color: var(--primary); }
+  ul.resources { list-style: none; }
+  ul.resources li {
+    background: #fff; padding: 12px 18px; border-radius: 10px;
+    margin-bottom: 8px; font-size: 14px;
+    border-left: 3px solid var(--accent);
+  }
+  footer {
+    background: var(--primary); color: #fff;
+    text-align: center; padding: 32px 24px; margin-top: 40px;
+    font-size: 14px;
+  }
+  footer strong { font-size: 16px; }
+  @media (max-width: 600px) {
+    nav a { padding: 6px 12px; font-size: 12px; }
+    .card { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#labs">Labs</a>
+  <a href="#projects">Projects</a>
+  <a href="#reflection">Reflection</a>
+  <a href="#skills">Skills</a>
+  <a href="#resources">Resources</a>
+</nav>
+
+<header id="home">
+  <h1>Khairun Yasmin Nabila Binti Ramli</h1>
+  <p class="subtitle">e-Portfolio — Mobile Programming (TTTM2213)</p>
+  <div class="meta">
+    <span>Matric: A209532</span>
+    <span>Programme: Sains Komputer</span>
+    <span>Instructor: Dr Norizal</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <section>
+    <h2>About Me</h2>
+    <p class="lead">
+      I am a Computer Science student at Universiti Kebangsaan Malaysia (UKM), passionate about mobile application development and sustainable technology. 
+      Through this course, I built <strong>Let's Thrift!</strong> — a mobile app aligned with <strong>SDG 12: Responsible Consumption and Production</strong>, 
+      because extending the life of preloved clothing reduces textile waste and supports circular fashion.
+    </p>
+  </section>
+
+  <section id="labs">
+    <h2>Lab Submissions</h2>
+    <p class="lead">Five progressive labs building up my Android development foundation.</p>
+
+    <div class="card">
+      <h3>Lab 1 — UI</h3>
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/HPJApCB9djA" title="Lab 1 UI" allowfullscreen></iframe>
+      </div>
+      <div class="reflection">
+        <strong>Reflection:</strong> This lab introduced me to Jetpack Compose basics — building layouts with Column, Row, and Text composables. I learned how UI is declarative rather than imperative, which changed how I think about building interfaces.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Lab 2 — Interaction</h3>
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/Q-rD98OWfyw" title="Lab 2 Interaction" allowfullscreen></iframe>
+      </div>
+      <div class="reflection">
+        <strong>Reflection:</strong> I learned how to manage user interactions using remember and mutableStateOf. Understanding state hoisting was challenging at first, but it gave me a clean way to handle dynamic UI updates.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Lab 3 — Material Design</h3>
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/Td4z_RwwITY" title="Lab 3 Material Design" allowfullscreen></iframe>
+      </div>
+      <div class="reflection">
+        <strong>Reflection:</strong> Applying Material Design principles — Cards, elevation, colour theming, and animations — made my app feel much more polished. I learned how design consistency improves the user experience.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Lab 4 — Navigation</h3>
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/ve8YPnsoc48" title="Lab 4 Navigation" allowfullscreen></iframe>
+      </div>
+      <div class="reflection">
+        <strong>Reflection:</strong> I implemented multi-screen navigation using NavController and NavHost, passing arguments between screens with route parameters. Adding a ViewModel to share state across screens was a key learning moment.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Lab 5 — Room Database</h3>
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/7UYugtgr5gs" title="Lab 5 Room" allowfullscreen></iframe>
+      </div>
+      <div class="reflection">
+        <strong>Reflection:</strong> This lab taught me local persistence with Room — defining Entities, DAOs, and a Database class. I learned how to combine Room with ViewModel and StateFlow for reactive UI updates.
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <p class="lead">Two major projects consolidating everything I learned.</p>
+
+    <div class="card">
+      <h3>Project 1 — Let's Thrift! (Navigation + ViewModel)</h3>
+      <p><strong>Problem Statement:</strong> Fast fashion produces massive textile waste. Young people want to thrift but lack a simple, organised platform to list and browse preloved items.</p>
+      <div class="placeholder">📹 VSR Video — Coming Soon (uploading to YouTube)</div>
+      <a href="#" class="btn" target="_blank" rel="noopener">View on GitHub (Coming Soon)</a>
+      <div class="reflection" style="margin-top:16px;">
+        <strong>Lessons Learned:</strong> I strengthened my understanding of Navigation Compose and shared ViewModel state. Debugging route arguments and ensuring state updates across screens taught me how to structure a multi-screen app cleanly.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Project 2 — Let's Thrift! (Room + Firebase + API + Sensor)</h3>
+      <p><strong>Problem Statement:</strong> Extending Project 1 with local persistence (Room), cloud community sharing (Firebase Firestore), live product data (Retrofit API), and barcode scanning (CameraX + ML Kit).</p>
+      <div class="placeholder">📹 VSR Video — Coming Soon (uploading to YouTube)</div>
+      <a href="#" class="btn" target="_blank" rel="noopener">View on GitHub (Coming Soon)</a>
+      <div class="reflection" style="margin-top:16px;">
+        <strong>Lessons Learned:</strong> Integrating four technical pillars into one app was challenging but rewarding. I learned how Room, Firestore, Retrofit, and CameraX work together with a shared ViewModel, and how to handle asynchronous data flows in Compose.
+      </div>
+    </div>
+  </section>
+
+  <section id="reflection">
+    <h2>Reflection & Learning Journey</h2>
+    <p class="lead">
+      From Lab 1 to Project 2, my growth in Android development has been significant. 
+      Starting with simple UI composables, I progressed to state management, navigation, local persistence, cloud integration, REST APIs, and hardware sensor integration. 
+      The biggest challenge was understanding asynchronous data flows — combining Room, Firestore, and Retrofit with a shared ViewModel required careful design. 
+      Through this journey, I gained confidence in building complete, production-ready Android applications that support SDG 12 (Responsible Consumption and Production).
+    </p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills & Tech Stack</h2>
+    <div class="skills-grid">
+      <span class="skill-tag">Kotlin</span>
+      <span class="skill-tag alt">Jetpack Compose</span>
+      <span class="skill-tag">Navigation Compose</span>
+      <span class="skill-tag alt">ViewModel & StateFlow</span>
+      <span class="skill-tag">Room Database</span>
+      <span class="skill-tag alt">Firebase Firestore</span>
+      <span class="skill-tag">Retrofit & REST API</span>
+      <span class="skill-tag alt">CameraX & ML Kit</span>
+      <span class="skill-tag">Material Design 3</span>
+      <span class="skill-tag alt">Git & GitHub</span>
+    </div>
+  </section>
+
+  <section id="resources">
+    <h2>Resources & References</h2>
+    <ul class="resources">
+      <li><strong>OpenFoodFacts API</strong> — free REST API for product data by barcode</li>
+      <li><strong>Firebase Firestore</strong> — cloud NoSQL database for community sharing</li>
+      <li><strong>Room Persistence Library</strong> — local SQLite abstraction</li>
+      <li><strong>Retrofit</strong> — type-safe HTTP client for Android</li>
+      <li><strong>CameraX & ML Kit Barcode Scanning</strong> — hardware sensor integration</li>
+      <li><strong>AI Assistance</strong> — ChatGPT / Claude used for code review, debugging, and learning explanations. All logic and implementation were completed by me.</li>
+    </ul>
+  </section>
+
+</div>
+
+<footer>
+  <strong>Khairun Yasmin Nabila Binti Ramli</strong><br>
+  Matric A209532 · Sains Komputer · 2026
+</footer>
+
+</body>
+</html>
