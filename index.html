@@ -69,7 +69,6 @@
   }
   section .lead { color: var(--muted); margin-bottom: 32px; font-size: 16px; }
 
-  /* Setiap section selang warna background */
   #labs { background: var(--millstream); margin: 0 -24px; padding: 56px 24px; border-radius: 0; }
   #labs h2, #labs .lead { color: var(--asagi-dark); }
   #labs h2::before { background: var(--pizza-dark); }
@@ -98,7 +97,6 @@
     border-left: 4px solid var(--deluxe);
   }
 
-  /* Kad dalam Projects guna border kiri Asagi supaya beza */
   #projects .card { border-left-color: var(--asagi); }
   #projects .card .reflection { border-left-color: var(--pizza); background: var(--cream); }
 
@@ -263,11 +261,13 @@
 
     <div class="card">
       <h3>Project 2 — Let's Thrift! (Room + Firebase + API + Sensor)</h3>
-      <p><strong>Problem Statement:</strong> Extending Project 1 with local persistence (Room), cloud community sharing (Firebase Firestore), live product data (Retrofit API), and barcode scanning (CameraX + ML Kit).</p>
-      <div class="placeholder">📹 VSR Video — Coming Soon (uploading to YouTube)</div>
-      <a href="#" class="btn" target="_blank" rel="noopener">View on GitHub (Coming Soon)</a>
+      <p><strong>Problem Statement:</strong> Extending Project 1 with local persistence (Room), cloud community sharing (Firebase Firestore), GPS-based thrift shop discovery (Overpass API), and location sensor integration.</p>
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID_PROJECT2" title="Project 2 VSR" allowfullscreen></iframe>
+      </div>
+      <a href="https://github.com/khairunyasminnabila/A209532_KhairunYasminNabila_DrNorizal_Project2" class="btn" target="_blank" rel="noopener">View on GitHub</a>
       <div class="reflection" style="margin-top:16px;">
-        <strong>Lessons Learned:</strong> Integrating four technical pillars into one app was challenging but rewarding. I learned how Room, Firestore, Retrofit, and CameraX work together with a shared ViewModel, and how to handle asynchronous data flows in Compose.
+        <strong>Lessons Learned:</strong> Integrating four technical pillars into one app was challenging but rewarding. I learned how Room, Firestore, Overpass API, and GPS work together with a shared ViewModel, and how to handle asynchronous data flows in Compose.
       </div>
     </div>
   </section>
@@ -277,7 +277,7 @@
     <p class="lead">
       From Lab 1 to Project 2, my growth in Android development has been significant. 
       Starting with simple UI composables, I progressed to state management, navigation, local persistence, cloud integration, REST APIs, and hardware sensor integration. 
-      The biggest challenge was understanding asynchronous data flows — combining Room, Firestore, and Retrofit with a shared ViewModel required careful design. 
+      The biggest challenge was understanding asynchronous data flows — combining Room, Firestore, and Overpass API with a shared ViewModel required careful design. 
       Through this journey, I gained confidence in building complete, production-ready Android applications that support SDG 12 (Responsible Consumption and Production).
     </p>
   </section>
@@ -292,20 +292,21 @@
       <span class="skill-tag alt">Room Database</span>
       <span class="skill-tag alt2">Firebase Firestore</span>
       <span class="skill-tag">Retrofit & REST API</span>
-      <span class="skill-tag alt">CameraX & ML Kit</span>
-      <span class="skill-tag alt2">Material Design 3</span>
-      <span class="skill-tag">Git & GitHub</span>
+      <span class="skill-tag alt">GPS / FusedLocationProvider</span>
+      <span class="skill-tag alt2">Overpass API (OSM)</span>
+      <span class="skill-tag">Material Design 3</span>
+      <span class="skill-tag alt">Git & GitHub</span>
     </div>
   </section>
 
   <section id="resources">
     <h2>Resources & References</h2>
     <ul class="resources">
-      <li><strong>OpenFoodFacts API</strong> — free REST API for product data by barcode</li>
+      <li><strong>Overpass API</strong> — free REST API for querying OpenStreetMap thrift shops</li>
       <li><strong>Firebase Firestore</strong> — cloud NoSQL database for community sharing</li>
       <li><strong>Room Persistence Library</strong> — local SQLite abstraction</li>
       <li><strong>Retrofit</strong> — type-safe HTTP client for Android</li>
-      <li><strong>CameraX & ML Kit Barcode Scanning</strong> — hardware sensor integration</li>
+      <li><strong>FusedLocationProviderClient</strong> — GPS hardware sensor integration</li>
       <li><strong>AI Assistance</strong> — ChatGPT / Claude used for code review, debugging, and learning explanations. All logic and implementation were completed by me.</li>
     </ul>
   </section>
