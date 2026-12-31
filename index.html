@@ -116,10 +116,10 @@
     border: 0;
   }
 
-  /* Screenshot Gallery */
+  /* 7 Screenshots Gallery */
   .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 24px;
     margin-top: 24px;
   }
@@ -129,12 +129,16 @@
     border-radius: 16px;
     padding: 14px;
     text-align: center;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
     border-bottom: 4px solid var(--pizza);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
   .shot-card img {
     width: 100%;
-    height: auto;
+    height: 380px;
+    object-fit: cover;
     border-radius: 10px;
     border: 1px solid #ddd;
     margin-bottom: 10px;
@@ -149,7 +153,7 @@
     font-weight: 400;
     color: var(--muted);
     display: block;
-    margin-top: 2px;
+    margin-top: 3px;
   }
 
   .btn {
@@ -190,6 +194,7 @@
     nav a { padding: 6px 12px; font-size: 12px; }
     .card { padding: 18px; }
     #labs, #projects, #skills, #gallery { margin: 0 -16px; padding: 40px 16px; }
+    .shot-card img { height: auto; }
   }
 </style>
 </head>
@@ -199,7 +204,7 @@
   <a href="#home">Home</a>
   <a href="#labs">Labs</a>
   <a href="#projects">Projects</a>
-  <a href="#gallery">App Gallery</a>
+  <a href="#gallery">Project 2 Gallery</a>
   <a href="#reflection">Reflection</a>
   <a href="#skills">Skills</a>
   <a href="#resources">Resources</a>
@@ -310,43 +315,67 @@
     </div>
   </section>
 
-  <!-- PROJECT 2 APP SCREENSHOTS GALLERY -->
+  <!-- 7 APP SCREENSHOTS GALLERY -->
   <section id="gallery">
     <h2>Project 2 App Gallery</h2>
     <p class="lead">
-      Screenshots from the running <strong>Let's Thrift!</strong> Android application, showing its main screens and features.
+      Seven screenshots from the running <strong>Let's Thrift!</strong> Enhanced Android application, showing its main screens and features.
     </p>
 
     <div class="gallery-grid">
       <figure class="shot-card">
-        <img src="screenshot1.jpg" alt="Let's Thrift Home Screen">
+        <img src="screenshot1.png" alt="Let's Thrift Home Screen">
         <figcaption>
-          Figure 1: Home & Preloved Items List
-          <span class="cap-sub">Jetpack Compose UI + ViewModel state</span>
+          Figure 1: Home Screen
+          <span class="cap-sub">Preloved items list & main navigation</span>
         </figcaption>
       </figure>
 
       <figure class="shot-card">
-        <img src="screenshot2.jpg" alt="Nearby Thrift Shop Map via GPS and Overpass API">
+        <img src="screenshot2.png" alt="Item Details Screen">
         <figcaption>
-          Figure 2: Nearby Thrift Shops (GPS + Overpass API)
-          <span class="cap-sub">FusedLocationProvider + REST API</span>
+          Figure 2: Item Details Screen
+          <span class="cap-sub">Viewing item condition, price, and details</span>
         </figcaption>
       </figure>
 
       <figure class="shot-card">
-        <img src="screenshot3.jpg" alt="Room Database Saved Item Form">
+        <img src="screenshot3.png" alt="Saved Items Screen">
         <figcaption>
-          Figure 3: Adding & Saving Preloved Item (Room)
-          <span class="cap-sub">Local SQLite persistence via ThriftDao</span>
+          Figure 3: Saved Items Screen
+          <span class="cap-sub">Local persistence via Room database</span>
         </figcaption>
       </figure>
 
       <figure class="shot-card">
-        <img src="screenshot4.jpg" alt="Firebase Firestore Community Sharing">
+        <img src="screenshot4.png" alt="Add Item Screen">
         <figcaption>
-          Figure 4: Community Sharing Feed
-          <span class="cap-sub">Cloud sync with Firebase Firestore</span>
+          Figure 4: Add Item Screen
+          <span class="cap-sub">Form input & validation before saving</span>
+        </figcaption>
+      </figure>
+
+      <figure class="shot-card">
+        <img src="screenshot5.png" alt="Nearby Thrift Shops GPS Overpass API">
+        <figcaption>
+          Figure 5: Nearby Thrift Shops
+          <span class="cap-sub">GPS + Overpass API integration</span>
+        </figcaption>
+      </figure>
+
+      <figure class="shot-card">
+        <img src="screenshot6.png" alt="Donate Community Sharing Screen">
+        <figcaption>
+          Figure 6: Donate / Community Screen
+          <span class="cap-sub">Cloud sharing via Firebase Firestore</span>
+        </figcaption>
+      </figure>
+
+      <figure class="shot-card">
+        <img src="screenshot7.png" alt="User Profile Screen">
+        <figcaption>
+          Figure 7: User Profile Screen
+          <span class="cap-sub">User information & app settings</span>
         </figcaption>
       </figure>
     </div>
