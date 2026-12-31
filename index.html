@@ -77,6 +77,11 @@
   #projects h2, #projects .lead { color: var(--asagi-dark); }
   #projects h2::before { background: var(--asagi); }
 
+  #gallery { background: var(--asagi-dark); margin: 0 -24px; padding: 56px 24px; color: #fff; }
+  #gallery h2 { color: #fff; }
+  #gallery h2::before { background: var(--pizza); }
+  #gallery .lead { color: var(--millstream); }
+
   #skills { background: var(--millstream); margin: 0 -24px; padding: 56px 24px; }
   #skills h2 { color: var(--asagi-dark); }
   #skills h2::before { background: var(--pizza-dark); }
@@ -110,11 +115,43 @@
     position: absolute; top: 0; left: 0; width: 100%; height: 100%;
     border: 0;
   }
-  .placeholder {
-    background: #EAF2F5; border: 2px dashed var(--asagi);
-    border-radius: 12px; padding: 40px 20px; text-align: center;
-    color: var(--asagi); font-weight: 600; margin-bottom: 16px;
+
+  /* Screenshot Gallery */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin-top: 24px;
   }
+  .shot-card {
+    background: var(--card);
+    color: var(--text);
+    border-radius: 16px;
+    padding: 14px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    border-bottom: 4px solid var(--pizza);
+  }
+  .shot-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    margin-bottom: 10px;
+  }
+  .shot-card figcaption {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--asagi-dark);
+  }
+  .shot-card .cap-sub {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+    display: block;
+    margin-top: 2px;
+  }
+
   .btn {
     display: inline-block; background: var(--asagi); color: #fff;
     padding: 10px 20px; border-radius: 10px; text-decoration: none;
@@ -152,7 +189,7 @@
   @media (max-width: 600px) {
     nav a { padding: 6px 12px; font-size: 12px; }
     .card { padding: 18px; }
-    #labs, #projects, #skills { margin: 0 -16px; padding: 40px 16px; }
+    #labs, #projects, #skills, #gallery { margin: 0 -16px; padding: 40px 16px; }
   }
 </style>
 </head>
@@ -162,6 +199,7 @@
   <a href="#home">Home</a>
   <a href="#labs">Labs</a>
   <a href="#projects">Projects</a>
+  <a href="#gallery">App Gallery</a>
   <a href="#reflection">Reflection</a>
   <a href="#skills">Skills</a>
   <a href="#resources">Resources</a>
@@ -267,19 +305,72 @@
       </div>
       <a href="https://github.com/khairunyasminnabila/A209532_KhairunYasminNabila_DrNorizal_Project2" class="btn" target="_blank" rel="noopener">View on GitHub</a>
       <div class="reflection" style="margin-top:16px;">
-        <strong>Lessons Learned:</strong> Integrating four technical pillars into one app was challenging but rewarding. I learned how Room, Firestore, Overpass API, and GPS work together with a shared ViewModel, and how to handle asynchronous data flows in Compose.
+        <strong>Lessons Learned:</strong> Integrating Room, Firestore, Overpass API, and GPS into one Compose app required careful handling of asynchronous state, null API responses, and database-to-ViewModel data flows. Full debugging details are in the Reflection section below.
       </div>
     </div>
   </section>
 
+  <!-- PROJECT 2 APP SCREENSHOTS GALLERY -->
+  <section id="gallery">
+    <h2>Project 2 App Gallery</h2>
+    <p class="lead">
+      Screenshots from the running <strong>Let's Thrift!</strong> Android application, showing its main screens and features.
+    </p>
+
+    <div class="gallery-grid">
+      <figure class="shot-card">
+        <img src="screenshot1.jpg" alt="Let's Thrift Home Screen">
+        <figcaption>
+          Figure 1: Home & Preloved Items List
+          <span class="cap-sub">Jetpack Compose UI + ViewModel state</span>
+        </figcaption>
+      </figure>
+
+      <figure class="shot-card">
+        <img src="screenshot2.jpg" alt="Nearby Thrift Shop Map via GPS and Overpass API">
+        <figcaption>
+          Figure 2: Nearby Thrift Shops (GPS + Overpass API)
+          <span class="cap-sub">FusedLocationProvider + REST API</span>
+        </figcaption>
+      </figure>
+
+      <figure class="shot-card">
+        <img src="screenshot3.jpg" alt="Room Database Saved Item Form">
+        <figcaption>
+          Figure 3: Adding & Saving Preloved Item (Room)
+          <span class="cap-sub">Local SQLite persistence via ThriftDao</span>
+        </figcaption>
+      </figure>
+
+      <figure class="shot-card">
+        <img src="screenshot4.jpg" alt="Firebase Firestore Community Sharing">
+        <figcaption>
+          Figure 4: Community Sharing Feed
+          <span class="cap-sub">Cloud sync with Firebase Firestore</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- DETAILED REFLECTION SECTION -->
   <section id="reflection">
     <h2>Reflection & Learning Journey</h2>
     <p class="lead">
-      From Lab 1 to Project 2, my growth in Android development has been significant. 
-      Starting with simple UI composables, I progressed to state management, navigation, local persistence, cloud integration, REST APIs, and hardware sensor integration. 
-      The biggest challenge was understanding asynchronous data flows — combining Room, Firestore, and Overpass API with a shared ViewModel required careful design. 
-      Through this journey, I gained confidence in building complete, production-ready Android applications that support SDG 12 (Responsible Consumption and Production).
+      From Lab 1 to Project 2, my growth in Android development has been significant. Starting with simple UI composables, I progressed to state management, navigation, local persistence, cloud integration, REST APIs, and hardware sensor integration.
     </p>
+
+    <div class="card">
+      <h3>Specific Problems Faced and Solutions</h3>
+      <p>
+        During the development and testing of Project 2 (<strong>Let's Thrift!</strong>), I faced several practical problems that required debugging beyond screen design. One major issue occurred when fetching nearby thrift shops using GPS and the Overpass API. When location permissions were denied or the API returned an empty response, <code>ApiClient.kt</code> and <code>OverpassApi.kt</code> produced null values that crashed the UI when updating state. I inspected Logcat, added null checks and error-handling states in <code>ThriftViewModel.kt</code>, and displayed a safe fallback message instead of crashing.
+      </p>
+      <p>
+        Another issue involved local storage and UI updates. After inserting an item into <code>ThriftDatabase.kt</code> through <code>ThriftDao.kt</code> and <code>ThriftRepository.kt</code>, the new item did not appear immediately on screen until the activity reopened. I traced the data flow between <code>ThriftRepository.kt</code>, <code>ThriftViewModel.kt</code>, and <code>ui.ThriftScreens.kt</code>, then fixed how StateFlow observed Room updates so the Compose UI refreshed automatically. I also tested boundary cases such as submitting incomplete item details and offline Firestore states, confirming that validation prevented invalid data from being saved.
+      </p>
+      <p>
+        Overall, these problems taught me that a successful Gradle build does not guarantee the app will run smoothly. Separating build errors, emulator issues, API failures, and database state bugs helped me isolate faults faster. I learned how to read logs carefully, test both normal and boundary cases, and keep API, repository, database, and ViewModel layers cleanly separated.
+      </p>
+    </div>
   </section>
 
   <section id="skills">
